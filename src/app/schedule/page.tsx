@@ -18,14 +18,5 @@ export default async function SchedulePage() {
   const eventsData = await res.json();
 
   // return page layout component
-  return (
-    <Flex w="100%" h="100%" p={4} justifyContent="space-evenly" gap={6}>
-      <Box flex={1}>
-        <Text>left</Text>
-      </Box>
-      <Box flex={2} h="inherit">
-        <ScheduleView events={eventsData.events} />
-      </Box>
-    </Flex>
-  );
+  return <ScheduleView events={eventsData.events} />;
 }

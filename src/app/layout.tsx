@@ -31,19 +31,28 @@ export default function RootLayout({
         {/* Ensure color mode is set on first paint */}
         {/* <ChakraColorModeScript /> */}
         <Providers>
-          <Box w="100dvw" h="100dvh" overflow="hidden">
+          <Box w="100dvw" h="100dvh" overflow={{ base: "auto", lg: "hidden" }}>
             <Navbar />
             <main>{children}</main>
-            {/* <Box
-            objectFit="cover"
-            background="black"
-            pos="fixed"
-            top={0}
-            zIndex={-10}
-            backgroundImage="/background.jpg"
-            w="100vw"
-            h="100vh"
-          /> */}
+            <Box
+              objectFit="cover"
+              background="linear-gradient(90deg, #27272a 0%, rgba(0, 0, 0, 0) 100%)"
+              pos="fixed"
+              top={0}
+              zIndex={-8}
+              w="100vw"
+              h="100vh"
+            />
+            <Box
+              objectFit="cover"
+              background="gray.800"
+              pos="fixed"
+              top={0}
+              zIndex={-10}
+              backgroundImage="/background.jpg"
+              w="100vw"
+              h="100vh"
+            />
           </Box>
         </Providers>
       </body>
