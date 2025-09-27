@@ -1,7 +1,7 @@
 "use client";
 
 import { ColorModeToggle } from "./ColorModeToggle";
-import { Flex, Image, Link } from "@chakra-ui/react";
+import { Flex, Image, Link, useColorModeValue } from "@chakra-ui/react";
 
 export const Navbar = () => {
   return (
@@ -10,7 +10,10 @@ export const Navbar = () => {
       h="80px"
       justifyContent="space-between"
       alignItems="center"
-      background="linear-gradient(180deg,rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0) 100%)"
+      background={useColorModeValue(
+        "linear-gradient(245deg, rgba(245, 245, 245, 1) 30%, rgba(245, 245, 245, 0) 80%)",
+        "linear-gradient(180deg,rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0) 100%)"
+      )}
     >
       <Flex flex={1}>
         <Image

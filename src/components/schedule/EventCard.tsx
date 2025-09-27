@@ -1,12 +1,15 @@
 import { Event, eventColorMap } from "@/api/types";
-import { Box, Flex, Text } from "@chakra-ui/react";
+import { Box, Flex, Text, useColorModeValue } from "@chakra-ui/react";
 import { format } from "date-fns";
 
 export const EventCard = ({ event }: { event: Event }) => {
   return (
     <Box
       w="80%"
-      bg="rgba(100, 100, 100, 0.5)"
+      bg={useColorModeValue(
+        "rgba(170, 170, 170, 0.7)",
+        "rgba(100, 100, 100, 0.5)"
+      )}
       h="fit-content"
       p={4}
       border="1px solid white"
@@ -47,12 +50,13 @@ export const EventCard = ({ event }: { event: Event }) => {
       />
       {/* content */}
       <Flex flexDirection="column" gap={2} mx={2}>
-        <Text fontSize="lg" fontWeight="bold">
+        <Text fontSize="lg" fontWeight="bold" pr={20}>
           {event.name}
         </Text>
 
         <Text>
-          {format(event.startTime, "h:mm")} - {format(event.endTime, "h:mm")}
+          {format(event.startTime * 1000, "h:mm")} -{" "}
+          {format(event.endTime * 1000, "h:mm")}
         </Text>
         <Text>{event.description}</Text>
       </Flex>
