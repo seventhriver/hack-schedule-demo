@@ -6,7 +6,14 @@ import {
   eventColorMap,
   EventType
 } from "@/api/types";
-import { Box, Button, Checkbox, Flex, Text } from "@chakra-ui/react";
+import {
+  Box,
+  Button,
+  Checkbox,
+  Flex,
+  Text,
+  useColorModeValue
+} from "@chakra-ui/react";
 import { EventCard } from "./EventCard";
 import { useMemo, useState } from "react";
 import { format } from "date-fns";
@@ -47,6 +54,11 @@ export const ScheduleView = ({ events }: { events: Event[] }) => {
   const filteredEvents = useMemo(
     () => todayEvents.filter((event) => visibleTypes[event.eventType]),
     [todayEvents, visibleTypes]
+  );
+
+  const textColor = useColorModeValue(
+    "chakra-body-text._light",
+    "chakra-body-text._dark"
   );
 
   return (
@@ -101,9 +113,11 @@ export const ScheduleView = ({ events }: { events: Event[] }) => {
                   setVisibleTypes((prev) => ({ ...prev, [type]: !prev[type] }))
                 }
               >
-                {/* Capitalize */}
-                {type.charAt(0).toUpperCase() +
-                  type.slice(1).toLowerCase()}{" "}
+                <Text color={"white"}>
+                  {/* Capitalize */}
+                  {type.charAt(0).toUpperCase() +
+                    type.slice(1).toLowerCase()}{" "}
+                </Text>
               </Checkbox>
             ))}
           </Flex>
